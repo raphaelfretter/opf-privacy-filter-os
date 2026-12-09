@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Release.Name }}-opf-privacy-filter-os
+  labels:
+    app.kubernetes.io/name: opf-privacy-filter-os
+    app.kubernetes.io/instance: {{ .Release.Name }}
+    app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+    {{- with .Values.commonLabels }}
+    {{- toYaml . | nindent 4 }}
+    {{- end }}
+data:
+  OPF_DEVICE: {{ .Values.env.OPF_DEVICE | quote }}
+  OPF_OUTPUT_MODE: {{ .Values.env.OPF_OUTPUT_MODE | quote }}
+  {{- if .Values.env.OPF_CHECKPOINT }}
+  OPF_CHECKPOINT: {{ .Values.env.OPF_CHECKPOINT | quote }}
+  {{- end }}

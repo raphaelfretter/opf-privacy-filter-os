@@ -1,0 +1,80 @@
+
+image:
+  repository: ghcr.io/raphaelfretter/opf-privacy-filter-os
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+imagePullSecret: ""
+
+service:
+  type: ClusterIP
+  port: 8000
+  annotations: {}
+
+env:
+  OPF_DEVICE: cpu
+  OPF_OUTPUT_MODE: typed
+  OPF_CHECKPOINT: ""
+
+replicaCount: 1
+
+resources:
+  requests:
+    cpu: "1"
+    memory: 1Gi
+  limits:
+    cpu: "2"
+    memory: 2Gi
+
+nodeSelector: {}
+affinity: {}
+tolerations: []
+
+podAnnotations: {}
+podLabels: {}
+
+probes:
+  liveness:
+    enabled: true
+    initialDelaySeconds: 30
+    periodSeconds: 30
+    timeoutSeconds: 10
+    failureThreshold: 3
+  readiness:
+    enabled: true
+    initialDelaySeconds: 10
+    periodSeconds: 10
+    timeoutSeconds: 10
+    failureThreshold: 3
+  startup:
+    enabled: true
+    initialDelaySeconds: 10
+    periodSeconds: 10
+    timeoutSeconds: 10
+    failureThreshold: 30
+
+ingress:
+  enabled: false
+  annotations: {}
+  hosts:
+    - host: example.local
+      paths:
+        - path: /
+          pathType: Prefix
+
+podDisruptionBudget:
+  enabled: false
+  minAvailable: 1
+
+serviceAccount:
+  create: true
+  name: ""
+  annotations: {}
+
+certManager:
+  clusterIssuer: ""
+  duration: 2160h
+  renewBefore: 360h
+  selfSigned: false
+
+commonLabels: {}

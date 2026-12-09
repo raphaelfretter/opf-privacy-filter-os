@@ -32,12 +32,12 @@ docker run -d -p 8000:8000 --gpus all -e OPF_DEVICE=cuda --name opf ghcr.io/raph
 
 ### API Endpoints
 
-The service listens on `http://localhost:8000` by default. Model loading takes ~1-2 minutes on first start.
+The service listens on `http://0.0.0.0:8000` by default. Model loading takes ~1-2 minutes on first start.
 
 **Health Check**
 
 ```bash
-curl http://localhost:8000/health
+curl http://0.0.0.0:8000/health
 ```
 
 **Redact Single Text**
@@ -67,6 +67,6 @@ curl -X POST http://0.0.0.0:8000/redact/batch \
 ### Build Locally
 
 ```bash
-docker build -t opf-privacy-filter .
-docker run -d -p 8000:8000 opf-privacy-filter
+docker build -t opf-privacy-filter-os .
+docker run -d -p 8000:8000 opf-privacy-filter-os
 ```

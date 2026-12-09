@@ -1,0 +1,10 @@
+apiVersion: v2
+name: opf-privacy-filter-os
+description: A PII (Personally Identifiable Information) detection and redaction HTTP service built on OpenAI Privacy Filter to run on OpenShift
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+maintainers:
+  - name: raphaelfretter
+annotations:
+  artifacthub.io/license: MIT
