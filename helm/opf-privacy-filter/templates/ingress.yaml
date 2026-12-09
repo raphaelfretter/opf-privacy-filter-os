@@ -24,7 +24,6 @@ spec:
         - {{ .host | quote }}
         {{- end }}
       secretName: {{ .Release.Name }}-opf-privacy-filter-os-tls
-  {{- end }}
   rules:
     {{- range .Values.ingress.hosts }}
     - host: {{ .host | quote }}
