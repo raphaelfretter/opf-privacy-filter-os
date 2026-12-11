@@ -16,3 +16,6 @@ data:
   {{- if .Values.env.OPF_CHECKPOINT }}
   OPF_CHECKPOINT: {{ .Values.env.OPF_CHECKPOINT | quote }}
   {{- end }}
+  {{- if .Values.env.OPF_EXPERTS_PER_TOKEN }}
+  OPF_EXPERTS_PER_TOKEN: {{ .Values.env.OPF_EXPERTS_PER_TOKEN | quote }}
+  {{- end }}

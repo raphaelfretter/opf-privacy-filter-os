@@ -15,16 +15,17 @@ env:
   OPF_DEVICE: cpu
   OPF_OUTPUT_MODE: typed
   OPF_CHECKPOINT: ""
+  OPF_EXPERTS_PER_TOKEN: 2
 
 replicaCount: 1
 
 resources:
   requests:
     cpu: "1"
-    memory: 1Gi
+    memory: 2Gi
   limits:
     cpu: "2"
-    memory: 2Gi
+    memory: 4Gi
 
 nodeSelector: {}
 affinity: {}
